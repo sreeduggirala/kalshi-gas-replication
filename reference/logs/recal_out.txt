@@ -1,0 +1,8 @@
+Recalibration (post hoc). Brier ×1e-4, recalibrated − raw (negative = recalibration helps). Only snapshots with ≥15 past obs.
+  ALL    n=454 ev=263 raw   80.5 | median λ̂ 0.76 mean biaŝ -0.23¢ | bias +1.4 ev[-5.5,+8.4] 4wk[-6.7,+9.7] | width +0.1 ev[-1.2,+1.4] 4wk[-1.1,+1.4] | both +3.1 ev[-3.0,+9.4] 4wk[-5.1,+10.7] |
+  daily  n=231 ev=231 raw   25.6 | median λ̂ 0.74 mean biaŝ -0.01¢ | bias +0.5 ev[+0.1,+0.7] 4wk[+0.2,+0.7] | width -0.1 ev[-0.5,+0.3] 4wk[-0.4,+0.1] | both +0.3 ev[-0.2,+0.9] 4wk[-0.1,+0.7] |
+  wk1-3  n= 96 ev= 32 raw   33.9 | median λ̂ 0.73 mean biaŝ -0.08¢ | bias +3.8 ev[+2.0,+5.6] 4wk[+2.0,+6.1] | width -0.4 ev[-1.6,+0.8] 4wk[-2.0,+0.9] | both +2.9 ev[+0.3,+5.8] 4wk[-0.5,+6.5] |
+  wk4-7  n=127 ev= 32 raw  215.4 | median λ̂ 1.16 mean biaŝ -0.74¢ | bias +1.4 ev[-22.5,+24.0] 4wk[-26.7,+29.7] | width +0.9 ev[-4.0,+5.6] 4wk[-2.7,+4.5] | both +8.2 ev[-13.5,+30.1] 4wk[-18.6,+34.7] |
+  50% coverage daily : raw 0.64  recalibrated 0.44  (n=227)
+  50% coverage wk1-3 : raw 0.75  recalibrated 0.47  (n=96)
+  50% coverage wk4-7 : raw 0.42  recalibrated 0.53  (n=120)

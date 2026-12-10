@@ -1,0 +1,17 @@
+/.venv/
+/data/*
+!/data/README.md
+/results/*
+!/results/.gitkeep
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.xdv
+/paper/main.pdf
+/paper/figs/*.pdf
+/paper/main.tex

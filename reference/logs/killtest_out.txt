@@ -1,0 +1,134 @@
+AAA dates 417 (2023-09-18..2026-12-08); inconsistent dates 1
+pre-sample fit {'a': 1.5341, 'b': 0.7817, 'lam_up_w': 0.2404, 'lam_dn_w': 0.2252, 'lam_sym_w': 0.2314, 'sd_w': 0.0354, 'sd_rw_w': 0.0447, 'n': 134.0}
+usable snapshots: 508  daily=251  weekly-events=39
+
+### PRIMARY pooled h=1..7, daily+weekly: n=508 (median-defined 493), weeks=40, falling=232 rising=276
+  T1 e_mkt   mean err falling−rising: -0.27¢ [-0.85, +0.33]   | mean err falling -0.37¢ rising -0.10¢
+  T1 e_ASYM  mean err falling−rising: -3.16¢ [-4.50, -1.87]   | mean err falling -2.48¢ rising +0.68¢
+  T1 e_RW    mean err falling−rising: -4.20¢ [-5.43, -2.96]   | mean err falling -3.10¢ rising +1.10¢
+  T2 Brier mkt−ASYM: -122.359 [-160.893, -84.406] e-4   (mkt 84.977, ASYM 207.336)
+  T2 Brier mkt−SYM : -122.032 [-161.247, -84.048] e-4   (mkt 84.977, SYM 207.009)
+  T2 Brier mkt−RW  : -141.348 [-180.564, -105.095] e-4   (mkt 84.977, RW 226.325)
+  MAE median: mkt 1.23¢  ASYM 2.82¢  RW 3.02¢
+
+### daily ladder only (h=1): n=251 (median-defined 242), weeks=38, falling=115 rising=136
+  T1 e_mkt   mean err falling−rising: -0.03¢ [-0.14, +0.08]   | mean err falling -0.01¢ rising +0.02¢
+  T1 e_ASYM  mean err falling−rising: -1.45¢ [-2.15, -0.76]   | mean err falling -1.11¢ rising +0.34¢
+  T1 e_RW    mean err falling−rising: -1.89¢ [-2.59, -1.22]   | mean err falling -1.36¢ rising +0.53¢
+  T2 Brier mkt−ASYM: -80.266 [-95.545, -65.964] e-4   (mkt 24.953, ASYM 105.219)
+  T2 Brier mkt−SYM : -80.102 [-95.436, -66.156] e-4   (mkt 24.953, SYM 105.055)
+  T2 Brier mkt−RW  : -84.441 [-100.512, -70.284] e-4   (mkt 24.953, RW 109.393)
+  MAE median: mkt 0.38¢  ASYM 1.47¢  RW 1.51¢
+
+### weekly ladder only: n=257 (median-defined 251), weeks=39, falling=117 rising=140
+  T1 e_mkt   mean err falling−rising: -0.52¢ [-1.59, +0.59]   | mean err falling -0.72¢ rising -0.20¢
+  T1 e_ASYM  mean err falling−rising: -4.84¢ [-7.16, -2.59]   | mean err falling -3.85¢ rising +0.99¢
+  T1 e_RW    mean err falling−rising: -6.47¢ [-8.71, -4.26]   | mean err falling -4.84¢ rising +1.63¢
+  T2 Brier mkt−ASYM: -163.468 [-233.813, -97.183] e-4   (mkt 143.600, ASYM 307.069)
+  T2 Brier mkt−SYM : -162.983 [-232.991, -97.009] e-4   (mkt 143.600, SYM 306.583)
+  T2 Brier mkt−RW  : -196.927 [-271.125, -126.541] e-4   (mkt 143.600, RW 340.527)
+  MAE median: mkt 2.05¢  ASYM 4.13¢  RW 4.47¢
+
+### rise period (snapshot ≤ 2026-05-31): n=130 (median-defined 119), weeks=13, falling=62 rising=68
+  T1 e_mkt   mean err falling−rising: -0.68¢ [-2.22, +1.27]   | mean err falling -1.05¢ rising -0.37¢
+  T1 e_ASYM  mean err falling−rising: -3.68¢ [-6.23, -1.72]   | mean err falling -1.15¢ rising +2.53¢
+  T1 e_RW    mean err falling−rising: -5.33¢ [-8.31, -2.96]   | mean err falling -2.48¢ rising +2.85¢
+  T2 Brier mkt−ASYM: -75.919 [-166.623, -4.560] e-4   (mkt 115.117, ASYM 191.037)
+  T2 Brier mkt−SYM : -76.161 [-166.517, -9.834] e-4   (mkt 115.117, SYM 191.278)
+  T2 Brier mkt−RW  : -132.929 [-249.237, -47.829] e-4   (mkt 115.117, RW 248.046)
+  MAE median: mkt 1.88¢  ASYM 2.53¢  RW 3.23¢
+
+### decline period: n=378 (median-defined 374), weeks=28, falling=170 rising=208
+  T1 e_mkt   mean err falling−rising: -0.10¢ [-0.63, +0.42]   | mean err falling -0.12¢ rising -0.02¢
+  T1 e_ASYM  mean err falling−rising: -3.12¢ [-4.64, -1.48]   | mean err falling -2.97¢ rising +0.16¢
+  T1 e_RW    mean err falling−rising: -3.94¢ [-5.48, -2.38]   | mean err falling -3.33¢ rising +0.61¢
+  T2 Brier mkt−ASYM: -138.330 [-179.918, -98.275] e-4   (mkt 74.611, ASYM 212.941)
+  T2 Brier mkt−SYM : -137.808 [-180.913, -96.156] e-4   (mkt 74.611, SYM 212.419)
+  T2 Brier mkt−RW  : -144.244 [-184.147, -108.029] e-4   (mkt 74.611, RW 218.855)
+  MAE median: mkt 1.02¢  ASYM 2.91¢  RW 2.95¢
+
+### h=1: n=288 (median-defined 279), weeks=38, falling=133 rising=155
+  T1 e_mkt   mean err falling−rising: -0.04¢ [-0.14, +0.06]   | mean err falling -0.01¢ rising +0.03¢
+  T1 e_ASYM  mean err falling−rising: -1.30¢ [-1.91, -0.65]   | mean err falling -1.01¢ rising +0.29¢
+  T1 e_RW    mean err falling−rising: -1.72¢ [-2.31, -1.12]   | mean err falling -1.25¢ rising +0.47¢
+  T2 Brier mkt−ASYM: -76.107 [-90.696, -64.347] e-4   (mkt 23.518, ASYM 99.625)
+  T2 Brier mkt−SYM : -75.943 [-90.786, -63.425] e-4   (mkt 23.518, SYM 99.461)
+  T2 Brier mkt−RW  : -79.595 [-93.517, -66.891] e-4   (mkt 23.518, RW 103.113)
+  MAE median: mkt 0.36¢  ASYM 1.36¢  RW 1.38¢
+
+### h=2: n=38 (median-defined 38), weeks=38, falling=18 rising=20
+  T1 e_mkt   mean err falling−rising: +0.16¢ [-0.12, +0.45]   | mean err falling +0.13¢ rising -0.03¢
+  T1 e_ASYM  mean err falling−rising: -0.88¢ [-1.89, +0.10]   | mean err falling -1.25¢ rising -0.38¢
+  T1 e_RW    mean err falling−rising: -1.55¢ [-2.29, -0.76]   | mean err falling -1.59¢ rising -0.04¢
+  T2 Brier mkt−ASYM: -78.644 [-102.587, -55.988] e-4   (mkt 27.443, ASYM 106.087)
+  T2 Brier mkt−SYM : -77.885 [-101.629, -54.795] e-4   (mkt 27.443, SYM 105.328)
+  T2 Brier mkt−RW  : -69.953 [-90.066, -50.151] e-4   (mkt 27.443, RW 97.396)
+  MAE median: mkt 0.37¢  ASYM 1.45¢  RW 1.39¢
+
+### h=3: n=37 (median-defined 37), weeks=37, falling=18 rising=19
+  T1 e_mkt   mean err falling−rising: +0.47¢ [-0.32, +1.33]   | mean err falling -0.01¢ rising -0.48¢
+  T1 e_ASYM  mean err falling−rising: -1.90¢ [-3.77, -0.11]   | mean err falling -2.62¢ rising -0.72¢
+  T1 e_RW    mean err falling−rising: -3.06¢ [-4.77, -1.39]   | mean err falling -3.35¢ rising -0.29¢
+  T2 Brier mkt−ASYM: -138.457 [-189.335, -92.048] e-4   (mkt 65.360, ASYM 203.817)
+  T2 Brier mkt−SYM : -137.231 [-185.849, -88.659] e-4   (mkt 65.360, SYM 202.590)
+  T2 Brier mkt−RW  : -146.241 [-191.083, -103.498] e-4   (mkt 65.360, RW 211.600)
+  MAE median: mkt 0.94¢  ASYM 2.86¢  RW 2.96¢
+
+### h=4: n=37 (median-defined 36), weeks=37, falling=16 rising=21
+  T1 e_mkt   mean err falling−rising: +1.04¢ [+0.04, +2.01]   | mean err falling -0.53¢ rising -1.56¢
+  T1 e_ASYM  mean err falling−rising: -3.65¢ [-6.20, -1.04]   | mean err falling -4.21¢ rising -0.55¢
+  T1 e_RW    mean err falling−rising: -5.21¢ [-7.71, -2.85]   | mean err falling -5.32¢ rising -0.11¢
+  T2 Brier mkt−ASYM: -187.829 [-282.840, -95.536] e-4   (mkt 121.397, ASYM 309.226)
+  T2 Brier mkt−SYM : -186.849 [-286.217, -97.297] e-4   (mkt 121.397, SYM 308.246)
+  T2 Brier mkt−RW  : -223.547 [-321.394, -131.703] e-4   (mkt 121.397, RW 344.944)
+  MAE median: mkt 1.53¢  ASYM 3.89¢  RW 4.30¢
+
+### h=5: n=36 (median-defined 34), weeks=36, falling=15 rising=21
+  T1 e_mkt   mean err falling−rising: +1.10¢ [-0.63, +3.05]   | mean err falling -0.27¢ rising -1.37¢
+  T1 e_ASYM  mean err falling−rising: -4.96¢ [-8.83, -1.11]   | mean err falling -4.50¢ rising +0.46¢
+  T1 e_RW    mean err falling−rising: -7.25¢ [-10.96, -3.76]   | mean err falling -6.07¢ rising +1.17¢
+  T2 Brier mkt−ASYM: -247.683 [-344.849, -148.407] e-4   (mkt 148.397, ASYM 396.080)
+  T2 Brier mkt−SYM : -247.714 [-349.334, -151.400] e-4   (mkt 148.397, SYM 396.110)
+  T2 Brier mkt−RW  : -309.563 [-431.329, -200.160] e-4   (mkt 148.397, RW 457.960)
+  MAE median: mkt 2.22¢  ASYM 5.36¢  RW 5.90¢
+
+### h=6: n=36 (median-defined 35), weeks=36, falling=16 rising=20
+  T1 e_mkt   mean err falling−rising: -1.98¢ [-5.80, +1.80]   | mean err falling -1.22¢ rising +0.77¢
+  T1 e_ASYM  mean err falling−rising: -10.37¢ [-15.56, -5.68]   | mean err falling -6.46¢ rising +3.91¢
+  T1 e_RW    mean err falling−rising: -13.79¢ [-18.76, -9.13]   | mean err falling -8.55¢ rising +5.23¢
+  T2 Brier mkt−ASYM: -234.675 [-387.882, -84.362] e-4   (mkt 297.955, ASYM 532.630)
+  T2 Brier mkt−SYM : -234.214 [-391.733, -86.047] e-4   (mkt 297.955, SYM 532.169)
+  T2 Brier mkt−RW  : -300.605 [-462.533, -140.562] e-4   (mkt 297.955, RW 598.560)
+  MAE median: mkt 4.36¢  ASYM 7.31¢  RW 8.13¢
+
+### h=7: n=36 (median-defined 34), weeks=36, falling=16 rising=20
+  T1 e_mkt   mean err falling−rising: -4.83¢ [-9.02, -0.83]   | mean err falling -3.58¢ rising +1.24¢
+  T1 e_ASYM  mean err falling−rising: -13.31¢ [-18.57, -8.10]   | mean err falling -8.98¢ rising +4.32¢
+  T1 e_RW    mean err falling−rising: -15.71¢ [-20.73, -10.63]   | mean err falling -10.32¢ rising +5.39¢
+  T2 Brier mkt−ASYM: -217.039 [-388.382, -65.953] e-4   (mkt 343.714, ASYM 560.753)
+  T2 Brier mkt−SYM : -217.243 [-382.028, -66.359] e-4   (mkt 343.714, SYM 560.957)
+  T2 Brier mkt−RW  : -293.756 [-453.825, -134.580] e-4   (mkt 343.714, RW 637.469)
+  MAE median: mkt 5.16¢  ASYM 7.96¢  RW 8.83¢
+
+================ POST-HOC: momentum/ECM benchmark (MOM) — not pre-registered
+### pooled (MOM-available): n=428  Brier mkt 78.92 MOM 156.58 ASYM 205.05 | mkt−MOM -77.65 [-102.85, -53.83] | MAE mkt 1.09¢ MOM 2.15¢ | T1 MOM -0.46¢ [-1.38, +0.39]  T1 mkt -0.21¢ [-0.71, +0.35]
+### daily h=1: n=215  Brier mkt 24.93 MOM 63.80 ASYM 103.07 | mkt−MOM -38.87 [-44.61, -32.96] | MAE mkt 0.34¢ MOM 0.87¢ | T1 MOM -0.14¢ [-0.37, +0.10]  T1 mkt +0.00¢ [-0.10, +0.10]
+### weekly: n=213  Brier mkt 133.43 MOM 250.22 ASYM 307.99 | mkt−MOM -116.80 [-171.24, -69.22] | MAE mkt 1.84¢ MOM 3.45¢ | T1 MOM -0.79¢ [-2.37, +0.79]  T1 mkt -0.42¢ [-1.56, +0.63]
+### h=1: n=246  Brier mkt 23.27 MOM 59.97 ASYM 98.02 | mkt−MOM -36.71 [-42.42, -31.15] | MAE mkt 0.32¢ MOM 0.80¢ | T1 MOM -0.11¢ [-0.31, +0.11]  T1 mkt -0.01¢ [-0.11, +0.09]
+### h=3: n=31  Brier mkt 55.74 MOM 174.03 ASYM 207.70 | mkt−MOM -118.30 [-158.54, -79.58] | MAE mkt 0.81¢ MOM 2.47¢ | T1 MOM +0.67¢ [-1.04, +2.32]  T1 mkt +0.17¢ [-0.55, +0.91]
+### h=5: n=30  Brier mkt 144.70 MOM 314.99 ASYM 395.91 | mkt−MOM -170.29 [-269.00, -82.88] | MAE mkt 2.14¢ MOM 4.44¢ | T1 MOM +0.60¢ [-2.97, +4.02]  T1 mkt +1.83¢ [-0.06, +3.87]
+### h=7: n=29  Brier mkt 325.61 MOM 440.10 ASYM 573.01 | mkt−MOM -114.50 [-264.39, +23.28] | MAE mkt 4.78¢ MOM 6.46¢ | T1 MOM -8.75¢ [-14.10, -3.68]  T1 mkt -4.62¢ [-9.18, -0.48]
+encompassing daily h=1: n=213 coef[const, mkt, MOM]=const   -0.000
+x1       1.104
+x2      -0.167
+dtype: float64 t=const    -0.10
+x1       16.28
+x2       -2.44
+dtype: float64 R2=0.922
+encompassing weekly: n=210 coef[const, mkt, MOM]=const   -0.005
+x1       0.876
+x2       0.141
+dtype: float64 t=const    -1.65
+x1       10.37
+x2        1.44
+dtype: float64 R2=0.729

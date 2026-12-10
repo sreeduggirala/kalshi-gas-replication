@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the paper and include the full Git commit used to reproduce its results."
+title: "Rockets, Feathers, and Prediction Markets: Replication Code"
+type: software
+authors:
+  - family-names: Duggirala
+    given-names: Sreevanth
+repository-code: "https://github.com/sreeduggirala/kalshi-gas-replication"
+version: 0.1.0
+date-released: 2026-12-09
+abstract: "Analysis code for forecasting US retail gasoline prices with Kalshi markets."
+license: MIT

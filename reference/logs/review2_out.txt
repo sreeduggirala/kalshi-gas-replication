@@ -1,0 +1,69 @@
+AAA dates 417 (2023-09-18..2026-12-08); inconsistent dates 1
+pre-sample fit {'a': 1.5341, 'b': 0.7817, 'lam_up_w': 0.2404, 'lam_dn_w': 0.2252, 'lam_sym_w': 0.2314, 'sd_w': 0.0354, 'sd_rw_w': 0.0447, 'n': 134.0}
+
+1-3. BENCHMARK VARIANTS (market minus model; event bootstrap)
+  weekly h3-7 ASYM        n=176 MAE 5.42 diff -2.62 [-3.94,-1.38] | Brier(std) 374 diff -175 [-254,-101] | Brier(rmse) 374 diff -175 [-253,-102]
+  weekly h3-7 ASYMra      n=176 MAE 5.59 diff -2.79 [-4.19,-1.46] | Brier(std) 385 diff -186 [-272,-105] | Brier(rmse) 384 diff -185 [-269,-106]
+  weekly h3-7 ASYMlag     n=176 MAE 5.40 diff -2.60 [-3.98,-1.32] | Brier(std) 375 diff -175 [-254,-101] | Brier(rmse) 375 diff -175 [-253,-102]
+  weekly h3-7 RW          n=176 MAE 5.96 diff -3.16 [-4.45,-1.94] | Brier(std) 406 diff -207 [-287,-135] | Brier(rmse) 406 diff -206 [-286,-135]
+  weekly h3-7 MOM_hl21    n=148 MAE 4.45 diff -1.95 [-2.60,-1.31] | Brier(std) 299 diff -115 [-165,-65] | Brier(rmse) 297 diff -113 [-161,-64]
+  weekly h3-7 MOM_hl21ra  n=148 MAE 4.29 diff -1.78 [-2.52,-1.08] | Brier(std) 294 diff -109 [-165,-57] | Brier(rmse) 291 diff -106 [-161,-56]
+  daily       ASYM        n=242 MAE 1.47 diff -1.09 [-1.24,-0.95] | Brier(std) 104 diff -78 [-87,-69] | Brier(rmse) 104 diff -78 [-87,-69]
+  daily       ASYMra      n=242 MAE 1.50 diff -1.12 [-1.27,-0.98] | Brier(std) 105 diff -79 [-89,-71] | Brier(rmse) 105 diff -79 [-89,-71]
+  daily       ASYMlag     n=242 MAE 1.46 diff -1.08 [-1.24,-0.95] | Brier(std) 103 diff -78 [-87,-69] | Brier(rmse) 103 diff -78 [-87,-69]
+  daily       RW          n=242 MAE 1.51 diff -1.13 [-1.28,-0.99] | Brier(std) 108 diff -82 [-92,-73] | Brier(rmse) 108 diff -82 [-92,-73]
+  daily       MOM_hl21    n=213 MAE 0.86 diff -0.52 [-0.61,-0.42] | Brier(std) 63 diff -38 [-45,-32] | Brier(rmse) 63 diff -38 [-45,-32]
+  daily       MOM_hl21ra  n=213 MAE 0.87 diff -0.52 [-0.62,-0.43] | Brier(std) 63 diff -38 [-45,-32] | Brier(rmse) 63 diff -38 [-45,-32]
+
+4. T1 DECOMPOSITION, pooled daily+weekly h1-7, rows with a market median (as in the kill test); week bootstrap, cents
+  mkt         n=493 fall-rise -0.27 [-0.84,+0.30] | fall+rise -0.46 [-1.08,+0.09] | fall -0.37 rise -0.10
+  ASYM        n=493 fall-rise -3.16 [-4.54,-1.83] | fall+rise -1.80 [-3.37,-0.18] | fall -2.48 rise +0.68
+  ASYMra      n=493 fall-rise -3.09 [-4.42,-1.82] | fall+rise -2.64 [-4.15,-1.04] | fall -2.87 rise +0.23
+  ASYMlag     n=493 fall-rise -3.02 [-4.43,-1.64] | fall+rise -1.62 [-3.25,+0.08] | fall -2.32 rise +0.70
+  RW          n=493 fall-rise -4.20 [-5.53,-2.88] | fall+rise -2.00 [-3.42,-0.56] | fall -3.10 rise +1.10
+  MOM_hl21    n=423 fall-rise -0.73 [-1.56,+0.16] | fall+rise -0.94 [-2.02,+0.15] | fall -0.84 rise -0.11
+  MOM_hl21ra  n=423 fall-rise -0.86 [-1.69,-0.05] | fall+rise -1.08 [-2.16,-0.04] | fall -0.97 rise -0.11
+
+5. WILD-CLUSTER BOOTSTRAP (Webb weights, 9,999 draws)
+  OR1 MAE diff vs MOM_hl21_OR1    clusters=ev_id G=31: -0.83c t=-2.83 p=0.009 CI [-1.42, -0.24]
+  OR1 MAE diff vs MOM_hl21_OR1    clusters=blk4  G= 9: -0.83c t=-2.01 p=0.084 CI [-1.76, +0.22]
+  OR1 MAE diff vs MOM_hl21ra_OR1  clusters=ev_id G=31: -0.76c t=-2.48 p=0.019 CI [-1.38, -0.14]
+  OR1 MAE diff vs MOM_hl21ra_OR1  clusters=blk4  G= 9: -0.76c t=-1.97 p=0.089 CI [-1.56, +0.22]
+  Brier diff vs MOM_hl21 clusters=ev_id G=31: -115 t=-4.54 p=0.0000 CI [-164, -64]
+  Brier diff vs MOM_hl21 clusters=blk4 G=9: -115 t=-3.68 p=0.0090 CI [-186, -38]
+  Encompassing: y-A on [1, market exp. change, MOM_hl21 exp. change]
+   daily  cl=ev_id G=213 beta_market   +1.11 t=+15.85 WCR p=0.0000
+   daily  cl=ev_id G=213 beta_MOM_hl21 -0.19 t=-2.55 WCR p=0.0061
+   daily  cl=blk4  G=  9 beta_market   +1.11 t=+18.83 WCR p=0.0004
+   daily  cl=blk4  G=  9 beta_MOM_hl21 -0.19 t=-2.35 WCR p=0.0334
+   daily  n=213 R2=0.92 corr(mkt, MOM) exp. changes = 0.84
+   weekly cl=ev_id G= 31 beta_market   +0.87 t=+10.54 WCR p=0.0000
+   weekly cl=ev_id G= 31 beta_MOM_hl21 +0.17 t=+1.57 WCR p=0.3135
+   weekly cl=blk4  G=  9 beta_market   +0.87 t=+10.79 WCR p=0.0010
+   weekly cl=blk4  G=  9 beta_MOM_hl21 +0.17 t=+1.40 WCR p=0.5003
+   weekly n=210 R2=0.73 corr(mkt, MOM) exp. changes = 0.68
+
+6. ORACLES POOLED h=3..7 (weekly, event bootstrap; blk4)
+  MOM_hl21_OR1    n=148 MAE mkt 2.51 vs 3.34: -0.83 [-1.39,-0.28] blk4 [-1.53,-0.02] | Brier -38 [-80,+5]
+  MOM_hl21_OR2    n=148 MAE mkt 2.51 vs 2.10: +0.41 [-0.08,+0.94] blk4 [-0.18,+1.12] | Brier +48 [+6,+93]
+  MOM_hl21ra_OR1  n=148 MAE mkt 2.51 vs 3.27: -0.76 [-1.36,-0.17] blk4 [-1.40,+0.01] | Brier -34 [-81,+12]
+  MOM_hl21ra_OR2  n=148 MAE mkt 2.51 vs 2.04: +0.47 [-0.07,+1.03] blk4 [-0.15,+1.23] | Brier +51 [+6,+99]
+
+7. MONTHLY LADDER: 261 snapshots, 11 events; by h-bucket: {Interval(0, 7, closed='right'): 63, Interval(7, 14, closed='right'): 58, Interval(14, 31, closed='right'): 140}
+  h 1-7   n= 63 ev=11 | MAE mkt 3.3 RW 6.5 ASYM 6.1 MOM_hl21 3.5 | Brier mkt 223 | -RW -265 [-426,-124] | -ASYM -227 [-351,-101] | -MOM_hl21 -88 [-147,-20]
+  h 8-14  n= 58 ev=10 | MAE mkt 10.2 RW 12.8 ASYM 12.8 MOM_hl21 7.8 | Brier mkt 695 | -RW -189 [-574,+165] | -ASYM -208 [-673,+216] | -MOM_hl21 +37 [-266,+330]
+  h 15-31 n=140 ev=11 | MAE mkt 21.5 RW 23.9 ASYM 23.7 MOM_hl21 18.0 | Brier mkt 1449 | -RW -123 [-626,+332] | -ASYM -51 [-535,+411] | -MOM_hl21 +262 [+48,+480]
+
+8. 13 JULY settlement values by series:
+             min    max
+_series                
+KXAAAGASD  3.872  3.872
+KXAAAGASW  3.876  3.876
+  rows affected: 8 ({'KXAAAGASW': 7, 'KXAAAGASD': 1})
+  weekly h3-7: MAE diff -1.946 -> -1.946c; Brier diff -115.02 -> -115.02
+  daily: MAE diff -0.517 -> -0.515c; Brier diff -38.32 -> -38.27
+
+9. WEEKLY EQ. (1), same specification (HAC 4 lags)
+  2023-06-01..2025-12-31: n=134 b=0.78 lam+ 0.240 [0.154,0.327] lam- 0.225 [0.132,0.319] p(lam+=lam-)=0.82
+  2026-01-01..2026-12-31: n=48 b=0.93 lam+ 0.671 [0.229,1.114] lam- 0.503 [0.260,0.746] p(lam+=lam-)=0.51
+  2026-03-23..2026-12-31: n=37 b=0.75 lam+ 0.333 [0.084,0.582] lam- 0.530 [0.201,0.859] p(lam+=lam-)=0.36

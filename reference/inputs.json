@@ -1,0 +1,18 @@
+{
+  "markets.json": {
+    "sha256": "7c35671b28f1ee4c4baa678c51b6f560e0d448cc301b57d70e8fb5cead2781cf",
+    "bytes": 11640936
+  },
+  "candles.json": {
+    "sha256": "e296abd97037c06fda60e0e58ae21a5180f960a0a86a6d3285e84e246cd08a1a",
+    "bytes": 11398251
+  },
+  "gasregw.csv": {
+    "sha256": "4d1e7e4da0a57843f73210e9a5014bd619f54c2a4c22ad7b12df8e502c8c18ac",
+    "bytes": 32210
+  },
+  "rb_statistics.parquet": {
+    "sha256": "608063ecaeebbf04d3930552ad137798a2d53f1786692d23bb1c77402652cec3",
+    "bytes": 470389682
+  }
+}

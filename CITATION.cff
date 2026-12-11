@@ -6,7 +6,7 @@ authors:
   - family-names: Duggirala
     given-names: Sreevanth
 repository-code: "https://github.com/sreeduggirala/kalshi-gas-replication"
-version: 0.1.0
-date-released: 2026-12-09
+version: 0.2.0
+date-released: 2026-12-11
 abstract: "Analysis code for forecasting US retail gasoline prices with Kalshi markets."
 license: MIT

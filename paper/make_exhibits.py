@@ -28,7 +28,7 @@ def label_end(ax, x, y, text, color, dy=0):
     ax.annotate(text, (x, y), xytext=(4, dy), textcoords="offset points", va="center", fontsize=8, color=INK)
 
 # ------------------------------------------------------------------ data
-Mk = pd.DataFrame(json.load(open(D + "markets.json")))
+Mk = pd.DataFrame(json.load(open(D + "markets.json"))).drop_duplicates("ticker")  # the live and historical endpoints overlap
 Mk["T"] = pd.to_datetime(Mk.event_ticker.str.extract(r"-(\d{2}[A-Z]{3}\d{2})")[0], format="%y%b%d")
 Mk["ev"] = pd.to_numeric(Mk.expiration_value, errors="coerce")
 AAA = Mk[Mk["_series"].str.contains("AAAGAS")].dropna(subset=["ev"]).groupby("T").ev.median()
@@ -111,7 +111,7 @@ for col, lab, c, mk, ls in series4:
         e = boot_ci(d, lambda z: z[cc].abs().mean() * 100); m.append(e[0]); lo.append(e[1]); hi.append(e[2])
     H4[col] = m
     axs[0].plot(list(hz), m, ls, marker=mk, color=c, ms=4); axs[0].fill_between(list(hz), lo, hi, color=c, alpha=0.12, lw=0)
-    label_end(axs[0], 7, m[-1], lab.split(",")[0], c)
+    label_end(axs[0], 7, m[-1], lab.split(",")[0], c, dy={"RW": 5, "MOM_hl21": -6}.get(col, 0))
 axs[0].set_xlabel("Days to settlement (weekly ladder)"); axs[0].set_ylabel("Mean absolute error (¢)")
 axs[0].set_xticks(list(hz)); axs[0].set_xlim(0.7, 8.6)
 axs[0].set_title("(a) Weekly ladder by horizon", fontsize=9, loc="left", color=INK)
@@ -234,7 +234,7 @@ for samp, slab in (("daily", "Daily"), ("hourly", "Hourly")):
             if cut == 0.0: d = d[d.R > 0]
             cells.append(pct(ev_boot(d)))
         rows.append(f"{slab} & {clab} & " + " & ".join(cells) + " \\\\")
-open(OUT + "tables/t_evsens.tex", "w").write("\n".join(rows).replace("+", "$+$").replace("[-", "[$-$").replace(" -", " $-$").replace("$+$0]", "0]").replace("$+$0 [", "0 [").replace("$-$0 [", "0 [") + "\n")
+open(OUT + "tables/t_evsens.tex", "w").write("\n".join(rows).replace("+", "$+$").replace("[-", "[$-$").replace(" -", " $-$").replace("$+$0]", "0]").replace("$+$0 [", "0 [").replace("$-$0 [", "0 [").replace("$-$0]", "0]") + "\n")
 
 # ------------------------------------------------------------------ Table: Brier differences under alternative clustering (full-sample spreads)
 rows = []
@@ -248,7 +248,7 @@ open(OUT + "tables/t_blocks.tex", "w").write("\n".join(rows).replace("+", "$+$")
 # ------------------------------------------------------------------ Appendix table: every real-time benchmark on one common sample per ladder
 ALL = [("RW", "No change"), ("ASYM", "ASYM"), ("ASYMr45", "ASYMr, 45 days"), ("ASYMr90", "ASYMr, 90 days"), ("MOM_exp", "MOM, expanding"),
        ("MOM_w30", "MOM, 30-day window"), ("MOM_w60", "MOM, 60-day window"), ("MOM_w90", "MOM, 90-day window"),
-       ("MOM_hl21", "MOM, 21-day half-life"), ("MOM_hl45", "MOM, 45-day half-life")]
+       ("MOM_hl21", "MOM, 21-day half-life"), ("MOM_hl45", "MOM, 45-day half-life"), ("POOL", "Equal-weighted pool")]
 samp = {"w": X[(X.series == "KXAAAGASW") & (X.h >= 3)], "d": X[X.series == "KXAAAGASD"]}
 for k_ in samp: samp[k_] = samp[k_].dropna(subset=["med"] + ["e_" + m for m, _ in ALL] + ["br_" + m for m, _ in ALL])
 rows = [f"Market & {samp['w'].e_mkt.abs().mean()*100:.2f} & {samp['w'].brier_mkt.mean()*1e4:.0f} & & {samp['d'].e_mkt.abs().mean()*100:.2f} & {samp['d'].brier_mkt.mean()*1e4:.0f} & \\\\"]

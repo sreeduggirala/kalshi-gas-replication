@@ -215,6 +215,19 @@ for bk, d in MM.groupby("bucket", observed=True):
         line += f" | -{m} {fmtc(r,1e4,0)}"
     print(line)
 
+# One common sample: every forecast, the market's included, on the rows where MOM_hl21 exists (Table "Monthly ladder at longer horizons")
+Mc = MM.dropna(subset=["med", "mu_MOM_hl21"]).copy()
+for m in ("RW", "ASYM", "MOM_hl21"):
+    sd = np.sqrt((Mc["e_" + m] ** 2).groupby(Mc.bucket, observed=True).transform("mean"))
+    Mc["br_" + m] = [brier(mu, s_, r) for r, mu, s_ in zip(Mc.itertuples(), Mc["mu_" + m], sd)]
+print("  COMMON SAMPLE (rows with a market median and a MOM_hl21 forecast)")
+for bk, d in Mc.groupby("bucket", observed=True):
+    line = f"  h {bk:5s} n={len(d):3d} ev={d.event.nunique():2d} | MAE mkt {d.e_mkt.abs().mean()*100:.1f}" + "".join(f" {m} {d['e_'+m].abs().mean()*100:.1f}" for m in ("RW", "ASYM", "MOM_hl21"))
+    line += f" | Brier mkt {d.brier_mkt.mean()*1e4:.0f}"
+    for m in ("RW", "ASYM", "MOM_hl21"):
+        line += f" | -{m} {fmtc(boot(d, lambda z: (z.brier_mkt - z['br_' + m]).mean(), 'event'),1e4,0)}"
+    print(line + f" | MAE -MOM_hl21 {fmtc(boot(d, lambda z: (z.e_mkt.abs() - z.e_MOM_hl21.abs()).mean(), 'event'),100,1)}")
+
 # ------------------------------------------------ 8. 13 July: each contract against its own settlement value
 jul = M[M["T"] == "2026-07-13"].groupby("_series").ev.agg(["min", "max"])
 print("\n8. 13 JULY settlement values by series:\n" + jul.to_string())

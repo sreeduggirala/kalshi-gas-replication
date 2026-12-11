@@ -11,7 +11,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ["analysis/model.py", "analysis/killtest.py", "analysis/stage2.py",
           "analysis/recal.py", "analysis/weekday.py", "analysis/r3_power.py",
-          "analysis/excessvol.py", "analysis/robust_sched.py", "analysis/review2.py", "paper/make_exhibits.py"]
+          "analysis/excessvol.py", "analysis/robust_sched.py", "analysis/review2.py", "analysis/review3.py", "paper/make_exhibits.py"]
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

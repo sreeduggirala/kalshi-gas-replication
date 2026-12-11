@@ -9,7 +9,7 @@ import json, numpy as np, pandas as pd
 from datetime import datetime
 from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
-M = pd.DataFrame(json.load(open("data/markets.json")))
+M = pd.DataFrame(json.load(open("data/markets.json"))).drop_duplicates("ticker")  # the live and historical endpoints overlap
 M = M[M["_series"].isin(["KXAAAGASD", "KXAAAGASW", "KXAAAGASM"]) & M.result.isin(["yes", "no"])]
 M["T"] = pd.to_datetime(M.event_ticker.str.extract(r"-(\d{2}[A-Z]{3}\d{2})")[0], format="%y%b%d")
 M = M[(M["T"] >= "2026-01-01") & (M["T"] <= "2026-12-08")]

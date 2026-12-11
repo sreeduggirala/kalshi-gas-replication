@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 failures = []
 required = {
     "tables": {"t1_data.tex", "t2_accuracy.tex", "t_excessvol.tex", "t_evsens.tex", "t_blocks.tex", "t_allbench.tex"},
-    "logs": {f"{name}_out.txt" for name in ["killtest", "stage2", "recal", "weekday", "r3_power", "excessvol", "robust_sched", "review2"]},
+    "logs": {f"{name}_out.txt" for name in ["killtest", "stage2", "recal", "weekday", "r3_power", "excessvol", "robust_sched", "review2", "review3"]},
 }
 for directory, names in required.items():
     missing = [name for name in sorted(names) if not (ROOT / "reference" / directory / name).is_file()]
@@ -58,4 +58,4 @@ for name in ["fig1_aaa_rbob", "fig2_ladder_example", "fig3_fan_weekly_h4", "fig4
 if failures:
     print("Baseline differences: " + ", ".join(failures), file=sys.stderr)
     sys.exit(1)
-print("PASS: all 6 generated tables and 8 analysis logs match the manuscript baseline; all 7 figure PDFs exist.")
+print("PASS: all 6 generated tables and 9 analysis logs match the manuscript baseline; all 7 figure PDFs exist.")

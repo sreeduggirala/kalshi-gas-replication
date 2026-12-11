@@ -1,5 +1,14 @@
 # Validation history
 
+## December 11 update
+
+This update corrects the errors described in [BUGFIXES.md](BUGFIXES.md) and replaces the reference tables and logs. The earlier entries below describe the results before those fixes.
+
+- All four input hashes match `reference/inputs.json`. All eleven stages ran from raw inputs without error in 28 minutes. The exhibits were then rebuilt once more after a formatting fix to one table.
+- `scripts/verify.py` passes against the refreshed reference results. Those results come from the same run, so the check guards later reproductions; it is not independent evidence that the numbers are right. Every difference from the previous reference results was reviewed and traced to a logged fix or to whitespace.
+- Look-ahead audit: every RBOB settlement, AAA price and Kalshi quote dated after a cutoff was replaced with random values, and the forecasting code was rerun. Across 12 cutoffs from March to November 2026, none of the 282,484 forecasts, medians, strike prices and scores dated up to the cutoff changed, apart from the oracle forecasts, which use later prints by design. The same test run on commit `0ee5113` detects the error in fix 1. A second run on the alternative snapshot times in `analysis/review3.py` (18,300 values, 5 cutoffs) found no change either. The audit covers the forecasting scripts, not the full-sample benchmark spreads or post hoc model choices, which use 2026 outcomes by design and favor the benchmarks. The audit scripts are not included here.
+- Timing checks: Kalshi's hourly candles carry the time the hour ends, the 2026 ladders stop trading before the target date's AAA price is published, and on each of the 234 trading days checked a settlement price equal to the final one was published by 16:00 Eastern.
+
 ## December 10 update
 
 The canonical checkout incorporates the December 10 OEMS review analysis, exhibit corrections, six generated tables, local manuscript and SSRN-based prospective protocol. Reference tables and the new review log were copied from the December 10 source outputs, independently of regeneration here. Validation completed successfully on December 10, 2026:

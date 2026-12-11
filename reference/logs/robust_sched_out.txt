@@ -3,20 +3,20 @@ pre-sample fit {'a': 1.5341, 'b': 0.7817, 'lam_up_w': 0.2404, 'lam_dn_w': 0.2252
 A. SCHEDULED CHANGES  (touch = a tax/blend/July-1 date within (s-3, T+3])
    share touched: weekly h3-7 0.45, daily 0.33
    |schedule adj| at rho=.64, weekly h3-7: mean 0.11c, max 1.85c; nonzero share 0.08
-  weekly h3-7, all                               MOM_hl21     n=148 ev= 31 | MAE mkt 2.51 vs 4.45  diff -1.95 [-2.60,-1.31] | Brier diff -115 ev[-165,-65] blk4[-171,-59]
-  weekly h3-7, all                               MOMsched64   n=148 ev= 31 | MAE mkt 2.51 vs 4.39  diff -1.88 [-2.51,-1.26] | Brier diff -111 ev[-160,-62] blk4[-165,-57]
-  weekly h3-7, all                               MOMsched100  n=148 ev= 31 | MAE mkt 2.51 vs 4.35  diff -1.84 [-2.46,-1.22] | Brier diff -110 ev[-158,-61] blk4[-163,-56]
-  weekly h3-7, untouched                         MOM_hl21     n= 86 ev= 19 | MAE mkt 2.16 vs 4.05  diff -1.90 [-2.74,-1.07] | Brier diff -122 ev[-173,-69] blk4[-176,-52]
-  weekly h3-7, untouched                         MOMsched64   n= 86 ev= 19 | MAE mkt 2.16 vs 4.05  diff -1.90 [-2.74,-1.07] | Brier diff -122 ev[-173,-69] blk4[-177,-52]
-  weekly h3-7, untouched                         MOMsched100  n= 86 ev= 19 | MAE mkt 2.16 vs 4.05  diff -1.90 [-2.74,-1.07] | Brier diff -122 ev[-173,-69] blk4[-177,-52]
+  weekly h3-7, all                               MOM_hl21     n=148 ev= 31 | MAE mkt 2.51 vs 4.67  diff -2.16 [-2.80,-1.54] | Brier diff -136 ev[-181,-93] blk4[-176,-92]
+  weekly h3-7, all                               MOMsched64   n=148 ev= 31 | MAE mkt 2.51 vs 4.61  diff -2.10 [-2.74,-1.47] | Brier diff -133 ev[-179,-89] blk4[-173,-89]
+  weekly h3-7, all                               MOMsched100  n=148 ev= 31 | MAE mkt 2.51 vs 4.57  diff -2.06 [-2.71,-1.45] | Brier diff -131 ev[-179,-88] blk4[-172,-88]
+  weekly h3-7, untouched                         MOM_hl21     n= 86 ev= 19 | MAE mkt 2.16 vs 4.23  diff -2.08 [-2.84,-1.30] | Brier diff -134 ev[-180,-87] blk4[-187,-69]
+  weekly h3-7, untouched                         MOMsched64   n= 86 ev= 19 | MAE mkt 2.16 vs 4.23  diff -2.08 [-2.84,-1.30] | Brier diff -134 ev[-180,-87] blk4[-188,-69]
+  weekly h3-7, untouched                         MOMsched100  n= 86 ev= 19 | MAE mkt 2.16 vs 4.23  diff -2.08 [-2.84,-1.30] | Brier diff -134 ev[-181,-87] blk4[-188,-69]
   daily, all                                     MOM_hl21     n=213 ev=213 | MAE mkt 0.34 vs 0.86  diff -0.52 [-0.61,-0.42] | Brier diff -38 ev[-45,-32] blk4[-45,-31]
   daily, all                                     MOMsched64   n=213 ev=213 | MAE mkt 0.34 vs 0.87  diff -0.53 [-0.62,-0.43] | Brier diff -39 ev[-46,-32] blk4[-46,-32]
   daily, all                                     MOMsched100  n=213 ev=213 | MAE mkt 0.34 vs 0.87  diff -0.53 [-0.63,-0.44] | Brier diff -39 ev[-46,-33] blk4[-47,-32]
   daily, untouched                               MOM_hl21     n=147 ev=147 | MAE mkt 0.34 vs 0.81  diff -0.47 [-0.58,-0.37] | Brier diff -37 ev[-45,-30] blk4[-43,-30]
   daily, untouched                               MOMsched64   n=147 ev=147 | MAE mkt 0.34 vs 0.81  diff -0.47 [-0.58,-0.37] | Brier diff -37 ev[-45,-30] blk4[-43,-30]
   daily, untouched                               MOMsched100  n=147 ev=147 | MAE mkt 0.34 vs 0.81  diff -0.47 [-0.58,-0.37] | Brier diff -37 ev[-45,-30] blk4[-43,-30]
-  weekly h3-7, all vs best OR1                   MOM_hl21_OR1 n=148 ev= 31 | MAE mkt 2.51 vs 3.34  diff -0.83 [-1.39,-0.28] | Brier diff -38 ev[-80,+5] blk4[-87,+16]
-  weekly h3-7, untouched vs best OR1             MOM_hl21_OR1 n= 86 ev= 19 | MAE mkt 2.16 vs 2.96  diff -0.80 [-1.53,-0.06] | Brier diff -45 ev[-89,+2] blk4[-83,+12]
+  weekly h3-7, all vs best OR1                   MOM_hl21_OR1 n=148 ev= 31 | MAE mkt 2.51 vs 3.54  diff -1.03 [-1.58,-0.48] | Brier diff -60 ev[-101,-19] blk4[-97,-13]
+  weekly h3-7, untouched vs best OR1             MOM_hl21_OR1 n= 86 ev= 19 | MAE mkt 2.16 vs 3.12  diff -0.96 [-1.64,-0.24] | Brier diff -59 ev[-100,-15] blk4[-97,-8]
   T1 untouched e_mkt  : -0.16 [-0.78,+0.46]  n=314
   T1 untouched e_ASYM : -3.12 [-4.69,-1.57]  n=320
   T1 untouched e_RW   : -4.18 [-5.76,-2.56]  n=320
@@ -24,10 +24,10 @@ A. SCHEDULED CHANGES  (touch = a tax/blend/July-1 date within (s-3, T+3])
 B. SNAPSHOTS ON/AFTER 2026-03-27 (first daily-ladder snapshot)
   weekly h1-7                                    ASYM         n=247 ev= 37 | MAE mkt 2.06 vs 4.08  diff -2.01 [-2.97,-1.05] | Brier diff -136 ev[-196,-79] blk4[-236,-57]
   weekly h1-7                                    RW           n=247 ev= 37 | MAE mkt 2.06 vs 4.41  diff -2.35 [-3.31,-1.48] | Brier diff -155 ev[-212,-105] blk4[-242,-89]
-  weekly h1-7                                    MOM_hl21     n=210 ev= 31 | MAE mkt 1.84 vs 3.35  diff -1.51 [-1.97,-1.06] | Brier diff -91 ev[-126,-56] blk4[-131,-51]
+  weekly h1-7                                    MOM_hl21     n=210 ev= 31 | MAE mkt 1.84 vs 3.50  diff -1.66 [-2.12,-1.22] | Brier diff -106 ev[-139,-75] blk4[-137,-73]
   weekly h3-7                                    ASYM         n=173 ev= 37 | MAE mkt 2.83 vs 5.35  diff -2.53 [-3.83,-1.23] | Brier diff -170 ev[-249,-94] blk4[-299,-67]
   weekly h3-7                                    RW           n=173 ev= 37 | MAE mkt 2.83 vs 5.89  diff -3.06 [-4.36,-1.89] | Brier diff -201 ev[-278,-133] blk4[-315,-115]
-  weekly h3-7                                    MOM_hl21     n=148 ev= 31 | MAE mkt 2.51 vs 4.45  diff -1.95 [-2.60,-1.31] | Brier diff -115 ev[-165,-65] blk4[-171,-59]
+  weekly h3-7                                    MOM_hl21     n=148 ev= 31 | MAE mkt 2.51 vs 4.67  diff -2.16 [-2.80,-1.54] | Brier diff -136 ev[-181,-93] blk4[-176,-92]
   daily                                          ASYM         n=242 ev=242 | MAE mkt 0.38 vs 1.47  diff -1.09 [-1.24,-0.95] | Brier diff -78 ev[-87,-69] blk4[-96,-63]
   daily                                          RW           n=242 ev=242 | MAE mkt 0.38 vs 1.51  diff -1.13 [-1.28,-0.99] | Brier diff -82 ev[-92,-73] blk4[-99,-67]
   daily                                          MOM_hl21     n=213 ev=213 | MAE mkt 0.34 vs 0.86  diff -0.52 [-0.61,-0.42] | Brier diff -38 ev[-45,-32] blk4[-45,-31]

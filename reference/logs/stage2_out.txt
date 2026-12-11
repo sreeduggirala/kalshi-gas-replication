@@ -4,55 +4,55 @@ monthly snapshots: 63 from 11 events (>=4 quoted strikes)
 
 A. INFERENCE — Brier market − benchmark (×1e-4), CIs by event / target-week / 2-week / 4-week blocks
   weekly ladder vs ASYM     n=257 ev=39 wk=39: -149  ev_id[-210,-90] wk[-210,-90] blk2[-222,-82] blk4[-245,-70]
-  weekly ladder vs MOM_exp  n=213 ev=31 wk=31: -109  ev_id[-158,-64] wk[-158,-64] blk2[-169,-57] blk4[-182,-52]
+  weekly ladder vs MOM_exp  n=213 ev=31 wk=31: -122  ev_id[-165,-83] wk[-165,-83] blk2[-179,-74] blk4[-188,-72]
   daily+weekly  vs ASYM     n=508 ev=290 wk=40: -115  ev_id[-147,-85] wk[-149,-81] blk2[-158,-76] blk4[-173,-69]
-  daily+weekly  vs MOM_exp  n=428 ev=246 wk=32: -73  ev_id[-98,-51] wk[-98,-51] blk2[-106,-47] blk4[-110,-44]
-  encompassing weekly, cluster=ev_id G=31: mkt 0.87 (t=10.5)  MOM 0.15 (t=1.7)
-  encompassing weekly, cluster=blk2 G=16: mkt 0.87 (t=10.2)  MOM 0.15 (t=1.7)
-  encompassing weekly, cluster=blk4 G=9: mkt 0.87 (t=7.7)  MOM 0.15 (t=1.3)
-  pairs-cluster bootstrap, market coefficient: +0.87  ev_id[+0.71,+1.05] wk[+0.71,+1.05] blk2[+0.69,+1.05] blk4[+0.64,+1.09]
+  daily+weekly  vs MOM_exp  n=428 ev=246 wk=32: -80  ev_id[-104,-59] wk[-102,-60] blk2[-110,-54] blk4[-114,-54]
+  encompassing weekly, cluster=ev_id G=31: mkt 0.99 (t=12.7)  MOM -0.03 (t=-0.4)
+  encompassing weekly, cluster=blk2 G=16: mkt 0.99 (t=12.6)  MOM -0.03 (t=-0.6)
+  encompassing weekly, cluster=blk4 G=9: mkt 0.99 (t=10.9)  MOM -0.03 (t=-0.5)
+  pairs-cluster bootstrap, market coefficient: +0.99  ev_id[+0.85,+1.16] wk[+0.85,+1.16] blk2[+0.82,+1.17] blk4[+0.79,+1.18]
 
 B. HORIZON PROFILE — weekly ladder (h ≡ weekday). MAE ¢ of median (market) / mean (models).
    Real-time: RW, ASYM (pre-reg), MOM_exp, and adaptive MOM_w30/60/90, MOM_hl21/45, ASYMr45/90.
    BOUNDS (not forecasts): OR1/OR2 = model handed the next 1/2 unpublished AAA prints; 'best' = chosen ex post.
     n weekday   mkt    RW  ASYM  MOM_exp best adaptive (bound) best OR1 (bound) mkt−OR1 MAE [event CI] best OR2 (bound) mkt−OR2 MAE [event CI]
-h
+h                                                                                                                                             
 1  37     Sun  0.19  0.55  0.69     0.32         MOM_hl45 0.27              NaN                    NaN              NaN                    NaN
 2  38     Sat  0.37  1.39  1.45     0.97         MOM_hl45 0.99    MOM_hl45 0.27    +0.03 [-0.09,+0.14]              NaN                    NaN
 3  37     Fri  0.94  2.96  2.86     2.48         MOM_hl21 2.18    MOM_hl45 0.98    -0.17 [-0.57,+0.20]    MOM_hl21 0.30    +0.52 [+0.30,+0.75]
-4  36     Thu  1.53  4.30  3.89     4.57         MOM_hl21 3.59    MOM_hl21 2.07    -0.65 [-1.31,+0.06]    MOM_hl45 0.92    +0.51 [+0.04,+1.00]
-5  34     Wed  2.22  5.90  5.36     4.55         MOM_hl21 3.98    MOM_hl21 3.41    -1.27 [-2.23,-0.27]    MOM_hl21 2.06    +0.07 [-0.67,+0.82]
-6  35     Tue  4.36  8.13  7.31     5.69         MOM_hl45 5.84    MOM_hl21 4.28    -0.62 [-1.97,+0.83]    MOM_hl21 3.17    +0.48 [-0.78,+1.72]
-7  34     Mon  5.16  8.83  7.96     6.67         MOM_hl45 6.80     MOM_exp 5.54    -0.76 [-2.35,+0.67]    MOM_hl45 4.18    +0.60 [-0.95,+2.34]
+4  36     Thu  1.53  4.30  3.89     4.51          MOM_w30 3.37    MOM_hl21 2.11    -0.68 [-1.34,-0.03]    MOM_hl45 0.99    +0.44 [-0.00,+0.93]
+5  34     Wed  2.22  5.90  5.36     4.48         MOM_hl21 3.97    MOM_hl21 3.34    -1.21 [-2.30,-0.09]    MOM_hl21 2.03    +0.11 [-0.73,+0.95]
+6  35     Tue  4.36  8.13  7.31     6.01         MOM_hl45 6.09    MOM_hl45 4.54    -0.89 [-2.35,+0.58]    MOM_hl21 3.29    +0.37 [-0.97,+1.68]
+7  34     Mon  5.16  8.83  7.96     7.38         MOM_hl45 7.47     MOM_exp 6.23    -1.45 [-3.06,+0.16]    MOM_hl45 4.79    -0.01 [-1.64,+1.86]
 
 B. HORIZON PROFILE — monthly ladder (month-end targets: weekday varies with h). MAE ¢ of median (market) / mean (models).
    Real-time: RW, ASYM (pre-reg), MOM_exp, and adaptive MOM_w30/60/90, MOM_hl21/45, ASYMr45/90.
    BOUNDS (not forecasts): OR1/OR2 = model handed the next 1/2 unpublished AAA prints; 'best' = chosen ex post.
     n weekday   mkt     RW   ASYM  MOM_exp best adaptive (bound) best OR1 (bound) mkt−OR1 MAE [event CI] best OR2 (bound) mkt−OR2 MAE [event CI]
-h
+h                                                                                                                                               
 1   9   mixed  0.60   2.17   2.13     0.67         MOM_hl21 0.55              NaN                    NaN              NaN                    NaN
-2   9   mixed  1.30   4.01   3.83     1.49         MOM_hl45 1.45    MOM_hl45 0.53    +0.42 [-0.18,+1.06]              NaN                    NaN
-3   9   mixed  2.16   5.76   5.41     2.83         MOM_hl45 3.19    MOM_hl45 1.79    -0.31 [-1.11,+0.58]     MOM_exp 0.64    +0.83 [-0.05,+1.66]
-4   9   mixed  2.26   6.95   6.16     2.71         MOM_hl45 2.76     MOM_exp 2.70    -1.29 [-3.15,+0.47]     MOM_exp 1.90    -0.49 [-1.52,+0.48]
-5  11   mixed  4.15   7.24   6.31     4.52         MOM_hl21 4.03    MOM_hl45 2.85    +1.23 [+0.22,+2.13]     MOM_exp 2.54    +1.54 [-0.20,+3.38]
-6   8   mixed  6.16   9.70   9.08     5.65         MOM_hl21 5.38    MOM_hl21 4.21    +1.03 [-0.96,+3.20]     MOM_exp 2.59    +2.65 [-0.03,+5.44]
-7   8   mixed  6.85  10.36  10.27     6.41         MOM_hl21 6.30    MOM_hl21 5.87    +0.14 [-2.29,+2.67]    MOM_hl45 4.83    +1.18 [-1.32,+3.54]
+2   9   mixed  1.30   4.01   3.83     1.46         MOM_hl45 1.42    MOM_hl21 0.50    +0.45 [-0.08,+1.01]              NaN                    NaN
+3   9   mixed  2.16   5.76   5.41     2.84         MOM_hl45 3.19    MOM_hl45 1.66    -0.18 [-1.06,+0.69]     MOM_exp 0.57    +0.91 [+0.10,+1.66]
+4   9   mixed  2.26   6.95   6.16     2.58         MOM_hl45 2.68     MOM_exp 2.70    -1.29 [-3.14,+0.44]     MOM_exp 1.82    -0.41 [-1.39,+0.51]
+5  11   mixed  4.15   7.24   6.31     3.83         MOM_hl21 3.12    MOM_hl45 2.15    +1.93 [+0.24,+3.62]     MOM_exp 2.27    +1.81 [-0.16,+4.13]
+6   8   mixed  6.16   9.70   9.08     7.38          MOM_w30 5.64     MOM_w30 5.19    +0.06 [-2.82,+3.82]    MOM_hl45 3.41    +1.83 [-0.29,+4.31]
+7   8   mixed  6.85  10.36  10.27     8.14         MOM_hl45 7.57    MOM_hl21 7.18    -1.16 [-4.11,+1.83]    MOM_hl21 6.26    -0.25 [-2.54,+2.25]
 
-  POOLED weekly h≥3 vs ex-post-best OR1 bound (MOM_hl21_OR1): n=148 ev=31 MAE mkt 2.51¢ vs 3.34¢
-     MAE diff ¢: -0.83  ev_id[-1.39,-0.28] wk[-1.39,-0.28] blk2[-1.47,-0.17] blk4[-1.53,-0.02]
-     Brier diff ×1e-4: -38  ev_id[-80,+5] wk[-80,+5] blk2[-82,+7] blk4[-87,+16]
+  POOLED weekly h≥3 vs ex-post-best OR1 bound (MOM_hl21_OR1): n=148 ev=31 MAE mkt 2.51¢ vs 3.54¢
+     MAE diff ¢: -1.03  ev_id[-1.58,-0.48] wk[-1.58,-0.48] blk2[-1.63,-0.41] blk4[-1.66,-0.35]
+     Brier diff ×1e-4: -60  ev_id[-101,-19] wk[-101,-19] blk2[-98,-21] blk4[-97,-13]
 
-  POOLED weekly h≥4 vs ex-post-best OR2 bound (MOM_hl21_OR2): n=117 ev=31 MAE mkt 2.96¢ vs 2.58¢
-     MAE diff ¢: +0.38  ev_id[-0.23,+1.05] wk[-0.23,+1.05] blk2[-0.26,+1.04] blk4[-0.33,+1.27]
-     Brier diff ×1e-4: +49  ev_id[-3,+106] wk[-3,+106] blk2[-5,+105] blk4[-12,+123]
+  POOLED weekly h≥4 vs ex-post-best OR2 bound (MOM_hl45_OR2): n=117 ev=31 MAE mkt 2.96¢ vs 2.81¢
+     MAE diff ¢: +0.15  ev_id[-0.53,+0.89] wk[-0.53,+0.89] blk2[-0.58,+0.90] blk4[-0.75,+1.12]
+     Brier diff ×1e-4: +22  ev_id[-34,+82] wk[-34,+82] blk2[-38,+85] blk4[-53,+107]
 
-  POOLED monthly h≥3 vs ex-post-best OR1 bound (MOM_hl45_OR1): n=35 ev=7 MAE mkt 3.64¢ vs 3.55¢
-     MAE diff ¢: +0.09  ev_id[-1.06,+1.15] wk[-1.06,+1.15] blk2[-1.06,+1.15] blk4[-1.06,+1.15]
-     Brier diff ×1e-4: -10  ev_id[-91,+72] wk[-91,+72] blk2[-91,+72] blk4[-91,+72]
+  POOLED monthly h≥3 vs ex-post-best OR1 bound (MOM_hl45_OR1): n=35 ev=7 MAE mkt 3.64¢ vs 3.92¢
+     MAE diff ¢: -0.27  ev_id[-1.41,+0.76] wk[-1.41,+0.76] blk2[-1.41,+0.76] blk4[-1.41,+0.76]
+     Brier diff ×1e-4: -30  ev_id[-123,+58] wk[-123,+58] blk2[-123,+58] blk4[-123,+58]
 
-  POOLED monthly h≥4 vs ex-post-best OR2 bound (MOM_exp_OR2): n=28 ev=7 MAE mkt 4.19¢ vs 2.99¢
-     MAE diff ¢: +1.20  ev_id[-0.32,+2.53] wk[-0.32,+2.53] blk2[-0.32,+2.53] blk4[-0.32,+2.53]
-     Brier diff ×1e-4: +72  ev_id[-12,+153] wk[-12,+153] blk2[-12,+153] blk4[-12,+153]
+  POOLED monthly h≥4 vs ex-post-best OR2 bound (MOM_hl45_OR2): n=28 ev=7 MAE mkt 4.19¢ vs 3.50¢
+     MAE diff ¢: +0.69  ev_id[-0.18,+1.52] wk[-0.18,+1.52] blk2[-0.18,+1.52] blk4[-0.18,+1.52]
+     Brier diff ×1e-4: +50  ev_id[-19,+111] wk[-19,+111] blk2[-19,+111] blk4[-19,+111]
 
   daily ladder h=1 MAE: mkt 0.38¢; RW 1.59; MOM_exp 0.88; best adaptive (bound) 0.86; RW_OR1 would be 0 by construction
 

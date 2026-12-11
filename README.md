@@ -34,7 +34,7 @@ uv run --frozen python scripts/reproduce.py --check-inputs
 uv run --frozen python scripts/verify.py
 ```
 
-The second command is intended after a complete run. It compares the six generated LaTeX tables and eight analysis logs with the December 10 manuscript baseline. It normalizes log whitespace and ignores the known pandas fragmentation warning (a performance diagnostic); it retains all printed numeric values and keeps complete raw logs. It does not claim byte-identical PDF output across platforms or automatically check every number in the prose.
+The second command is intended after a complete run. It compares the six generated LaTeX tables and nine analysis logs with the December 11 manuscript baseline. It normalizes log whitespace and ignores the known pandas fragmentation warning (a performance diagnostic); it retains all printed numeric values and keeps complete raw logs. It does not claim byte-identical PDF output across platforms or automatically check every number in the prose.
 
 Provider revisions or a different parquet encoding can change an input hash. To run with newly acquired inputs:
 
@@ -50,9 +50,10 @@ This explicitly permits input drift but still runs the output checks. A mismatch
 - `paper/`: exhibit builder and generated table source; an optional local manuscript is ignored by Git.
 - `protocols/`: original 2026 analysis plan and the prospective 2027 replication protocol.
 - `scripts/`: reproduction, verification, public-input acquisition and Databento conversion helpers.
-- `reference/`: input fingerprints and original aggregate output used for verification.
+- `reference/`: input fingerprints and aggregate output used for verification.
+- `BUGFIXES.md`: code fixes since the 2027 protocol was published, and the 2026 error spreads its tests use.
 
-The 2027 protocol plans to use the first SSRN posting of the paper as its public timestamp, excluding events opened before that posting; no OSF registration is claimed. This repository reproduces the completed 2026 study; it does not implement the future 2027 study or establish that the 2026 plan was externally preregistered. The statistical specifications were preserved during extraction. The December 10 revision includes the second review analysis, revised exhibits and protocol; extraction changes are limited to standalone paths and documentation; the runner and verification tools are new.
+The 2027 protocol plans to use the first SSRN posting of the paper as its public timestamp, excluding events opened before that posting; no OSF registration is claimed. This repository reproduces the completed 2026 study; it does not implement the future 2027 study or establish that the 2026 plan was externally preregistered. The statistical specifications were preserved during extraction. The December 10 revision includes the second review analysis, revised exhibits and protocol. The December 11 revision corrects the errors listed in [BUGFIXES.md](BUGFIXES.md), adds a third review analysis and refreshes the reference results; the 2027 protocol is unchanged.
 
 ## Citation
 

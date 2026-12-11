@@ -49,6 +49,7 @@ def path_mom(beta, s, h, oracle=0):
         t = t + timedelta(days=1)
         f = np.array(mom_feats(t, A, dAh, anc))
         f[3:6] = [rbd.get(t - timedelta(days=k), 0.0) if t - timedelta(days=k) <= s else 0.0 for k in (1, 2, 3)]
+        f[6] = anc + b * rb_at(s) - A[t - timedelta(days=1)]  # hold RBOB at the snapshot settlement: no future prices
         d = float(f @ beta); A[t] = A[t - timedelta(days=1)] + d; dAh[t] = d
     return A[t]
 
@@ -128,6 +129,8 @@ for o in (1, 2):
 mm = X.series == "KXAAAGASM"
 X.loc[mm, "mu_RW"] = X.loc[mm, "A"]
 X.loc[mm, "mu_ASYM"] = [model_mean("ASYM", r.A, r.s, r.h) for r in X[mm].itertuples()]
+# equal-weighted pool of the ten real-time models; missing wherever any of them is missing
+X["mu_POOL"] = X[["mu_" + m for m in ["RW", "ASYM", "ASYMr45", "ASYMr90", *specs]]].mean(axis=1, skipna=False)
 models = [c[3:] for c in X.columns if c.startswith("mu_") and c not in ("mu_SYM", "mu_MOM")]
 for m in models:
     e = X.y - X["mu_" + m]; sd = e.groupby([X.series, X.h]).transform("std")
@@ -165,7 +168,7 @@ print("  pairs-cluster bootstrap, market coefficient: " + ci(W, coef))
 
 # ================================================= B. horizon profile
 fixed = ["RW", "ASYM", "MOM_exp"]
-adapt = [m for m in models if "_OR" not in m and m not in fixed]
+adapt = [m for m in models if "_OR" not in m and m not in fixed + ["POOL"]]
 or1 = [m for m in models if m.endswith("_OR1")]; or2 = [m for m in models if m.endswith("_OR2")]
 def profile(ser, label):
     print(f"\nB. HORIZON PROFILE — {label}. MAE ¢ of median (market) / mean (models).")

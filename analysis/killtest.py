@@ -12,7 +12,7 @@ D = "data/"
 rng = np.random.default_rng(7)
 
 # ---------------------------------------------------------------- AAA series (settlement values)
-M = pd.DataFrame(json.load(open(D + "markets.json")))
+M = pd.DataFrame(json.load(open(D + "markets.json"))).drop_duplicates("ticker")  # the live and historical endpoints overlap
 M = M[M["_series"].str.contains("AAAGAS") & (M.expiration_value.astype(str) != "")]
 M["T"] = pd.to_datetime(M.event_ticker.str.extract(r"-(\d{2}[A-Z]{3}\d{2})")[0], format="%y%b%d")
 M["ev"] = pd.to_numeric(M.expiration_value, errors="coerce")
@@ -164,6 +164,7 @@ for r in X.itertuples():
     for _ in range(r.h):
         t = t + timedelta(days=1)
         f = np.array(feats(t, A_hist, dA_hist)); f[3:6] = [rbd.get(t - timedelta(days=k), 0.0) if t - timedelta(days=k) <= r.s else 0.0 for k in (1, 2, 3)]
+        f[6] = anchor(r.s) + b * rb_at(r.s) - A_hist[t - timedelta(days=1)]  # nothing after the snapshot
         d = float(f @ beta); A_hist[t] = A_hist[t - timedelta(days=1)] + d; dA_hist[t] = d
     mu = A_hist[t]
     past = [e for T, e in errsM.get(r.h, []) if T <= r.s]

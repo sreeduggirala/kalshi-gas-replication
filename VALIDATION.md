@@ -1,5 +1,9 @@
 # Validation history
 
+## December 11, second update
+
+This update makes fix 5 in [BUGFIXES.md](BUGFIXES.md) and adds `analysis/review4.py`. The two affected stages, `analysis/review2.py` and `analysis/review4.py`, were rerun on the existing panels; the other stages were not. In the review2 log only the monthly lines changed. `scripts/verify.py` passes against the six tables and ten logs, two of which come from that rerun. The pipeline as a whole was not rerun.
+
 ## December 11 update
 
 This update corrects the errors described in [BUGFIXES.md](BUGFIXES.md) and replaces the reference tables and logs. The earlier entries below describe the results before those fixes.

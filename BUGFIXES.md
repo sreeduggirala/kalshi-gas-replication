@@ -50,6 +50,24 @@ On the monthly ladder at 15 to 31 days, the Brier difference (market minus MOM_h
 
 **Effect:** Contract counts and volume fall (daily 4,713 to 4,594 contracts and 67.8 to 65.7 million traded; weekly 1,133 to 1,112 and 67.4 to 66.4 million), and the weekly median strike count falls from 25 to 24. The excess-volatility estimates move by at most one percentage point in the paper's tables. Forecast comparisons in the paper move by at most one unit in the last reported digit.
 
+## 5. Monthly benchmark spreads pooled several horizons (fixed 2026-12-11)
+
+**Where:** Section 7 of `analysis/review2.py`, which produces the paper's table of monthly forecasts up to 31 days ahead.
+
+**Problem:** Each benchmark received one error spread for a whole group of horizons (1 to 7, 8 to 14 and 15 to 31 days), while every other comparison uses a separate spread for each day. The pooled spread is too wide at the near end of a group, which hurt the benchmarks at one to seven days. The table then disagreed with the paper's main accuracy table on the same snapshots (-102 against -75).
+
+**Fix:** The spread is now the standard deviation of the model's errors at each horizon. The log also reports root-mean-squared-error spreads.
+
+**Effect:** Monthly ladder Brier difference, market minus MOM_hl21 (x10^-4, 95 percent event-bootstrap intervals). The 15-to-31-day figures in fix 1 use the pooled spreads.
+
+| Days ahead | Before | Fixed |
+|---|---|---|
+| 1 to 7 | -102 [-152, -49] | -75 [-123, -22] |
+| 8 to 14 | -77 [-343, 157] | -98 [-367, 148] |
+| 15 to 31 | -277 [-579, 31] | -236 [-533, 57] |
+
+No 2027 test uses these figures.
+
 ## 2026 error spreads for the 2027 tests
 
 Test R1 scores MOM_hl21 with a normal distribution. The protocol sets its spread to the standard deviation of realized 2027 errors once at least 20 exist for that ladder and horizon, and otherwise to the 2026 value in `data/stage2_panel.parquet`. That file is not distributed, so the values are listed here. They are sample standard deviations (n - 1 denominator) of the settled AAA price minus the MOM_hl21 forecast, in dollars per gallon, over every 2026 evaluation snapshot with a MOM_hl21 forecast.

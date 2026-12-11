@@ -1,0 +1,18 @@
+A. SIZE OF MOVES: y - A on med - A (slope 1 = right size on average, above 1 = market moves too small)
+  daily        n=242 slope +0.99 ev[+0.92,+1.06] blk4[+0.95,+1.02] | mean error c +0.00 ev[-0.07,+0.08] blk4[-0.03,+0.04] | y below median 0.47, y below A 0.66 | mean PIT (n=251) +0.50 ev[+0.47,+0.53] blk4[+0.47,+0.53]
+  weekly h1-3  n=112 slope +0.82 ev[+0.74,+0.93] blk4[+0.74,+0.88] | mean error c -0.06 ev[-0.23,+0.12] blk4[-0.23,+0.10] | y below median 0.48, y below A 0.71 | mean PIT (n=112) +0.51 ev[+0.46,+0.57] blk4[+0.46,+0.58]
+  weekly h4-7  n=139 slope +0.96 ev[+0.82,+1.10] blk4[+0.79,+1.08] | mean error c -0.75 ev[-1.84,+0.36] blk4[-2.24,+0.60] | y below median 0.68, y below A 0.63 | mean PIT (n=145) +0.40 ev[+0.34,+0.47] blk4[+0.33,+0.47]
+  forecast windows over which AAA fell, daily: 0.64
+  forecast windows over which AAA fell, weekly: 0.66
+  weekly h4: y below median in 26 of 36
+
+B. BENCHMARK SPREADS: model Brier with std minus with RMSE, 1e-4
+  daily        RW -0.0 SYM -0.0 ASYM -0.0 ASYMr45 +0.0 ASYMr90 -0.9 MOM_exp -0.0 MOM_w30 +0.0 MOM_w60 -0.0 MOM_w90 -0.0 MOM_hl21 -0.0 MOM_hl45 -0.0 POOL -0.1 | largest 0.9
+  weekly h1-7  RW +0.3 SYM +0.2 ASYM +0.2 ASYMr45 -0.0 ASYMr90 +2.2 MOM_exp +3.6 MOM_w30 -0.2 MOM_w60 +1.1 MOM_w90 +2.9 MOM_hl21 +1.2 MOM_hl45 +2.2 POOL +2.5 | largest 3.6
+  weekly h3-7  RW +0.4 SYM +0.2 ASYM +0.2 ASYMr45 -0.1 ASYMr90 +2.5 MOM_exp +5.0 MOM_w30 -0.2 MOM_w60 +1.5 MOM_w90 +4.1 MOM_hl21 +1.5 MOM_hl45 +3.0 POOL +3.5 | largest 5.0
+
+C. THINNED WEEKLY LADDERS, one day ahead: only strikes at multiples of ten cents
+  median still defined in 27 of 37: MAE 0.18c on the full grid, 2.97c thinned
+
+D. DAILY LADDER AS A NOWCAST
+  n=242 correlation 0.95 | same sign 0.92 of all, 0.93 where AAA moved

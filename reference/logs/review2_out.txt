@@ -50,13 +50,13 @@ pre-sample fit {'a': 1.5341, 'b': 0.7817, 'lam_up_w': 0.2404, 'lam_dn_w': 0.2252
   MOM_hl21ra_OR2  n=148 MAE mkt 2.51 vs 2.26: +0.25 [-0.24,+0.76] blk4 [-0.27,+0.87] | Brier +30 [-11,+73]
 
 7. MONTHLY LADDER: 261 snapshots, 11 events; by h-bucket: {Interval(0, 7, closed='right'): 63, Interval(7, 14, closed='right'): 58, Interval(14, 31, closed='right'): 140}
-  h 1-7   n= 63 ev=11 | MAE mkt 3.3 RW 6.5 ASYM 6.1 MOM_hl21 3.8 | Brier mkt 223 | -RW -265 [-426,-124] | -ASYM -227 [-351,-101] | -MOM_hl21 -102 [-152,-49]
-  h 8-14  n= 58 ev=10 | MAE mkt 10.2 RW 12.8 ASYM 12.8 MOM_hl21 9.9 | Brier mkt 695 | -RW -189 [-574,+165] | -ASYM -208 [-673,+216] | -MOM_hl21 -77 [-343,+157]
-  h 15-31 n=140 ev=11 | MAE mkt 21.5 RW 23.9 ASYM 23.7 MOM_hl21 26.2 | Brier mkt 1449 | -RW -123 [-626,+332] | -ASYM -51 [-535,+411] | -MOM_hl21 -277 [-579,+31]
+  h 1-7   n= 63 ev=11 | MAE mkt 3.3 RW 6.5 ASYM 6.1 MOM_hl21 3.8 | Brier mkt 223 | -RW -239 [-393,-108] | -ASYM -201 [-323,-86] | -MOM_hl21 -75 [-123,-22]
+  h 8-14  n= 58 ev=10 | MAE mkt 10.2 RW 12.8 ASYM 12.8 MOM_hl21 9.9 | Brier mkt 695 | -RW -186 [-564,+161] | -ASYM -207 [-672,+219] | -MOM_hl21 -98 [-367,+148]
+  h 15-31 n=140 ev=11 | MAE mkt 21.5 RW 23.9 ASYM 23.7 MOM_hl21 26.2 | Brier mkt 1449 | -RW -103 [-585,+335] | -ASYM -30 [-487,+414] | -MOM_hl21 -236 [-533,+57]
   COMMON SAMPLE (rows with a market median and a MOM_hl21 forecast)
-  h 1-7   n= 49 ev= 7 | MAE mkt 2.8 RW 5.2 ASYM 4.9 MOM_hl21 3.8 | Brier mkt 200 | -RW -199 [-351,-60] | -ASYM -178 [-314,-39] | -MOM_hl21 -102 [-152,-49] | MAE -MOM_hl21 -1.0 [-1.6,-0.4]
-  h 8-14  n= 49 ev= 7 | MAE mkt 8.8 RW 11.4 ASYM 11.4 MOM_hl21 9.9 | Brier mkt 643 | -RW -209 [-713,+191] | -ASYM -233 [-836,+260] | -MOM_hl21 -77 [-343,+157] | MAE -MOM_hl21 -1.1 [-5.6,+2.5]
-  h 15-31 n=109 ev= 7 | MAE mkt 21.6 RW 25.1 ASYM 24.2 MOM_hl21 26.2 | Brier mkt 1480 | -RW -230 [-749,+141] | -ASYM -114 [-632,+328] | -MOM_hl21 -277 [-579,+31] | MAE -MOM_hl21 -4.5 [-9.6,+0.8]
+  h 1-7   n= 49 ev= 7 | MAE mkt 2.8 RW 5.2 ASYM 4.9 MOM_hl21 3.8 | Brier mkt 200 | -RW -190 [-376,-21] | -ASYM -165 [-316,+5] | -MOM_hl21 -75 [-123,-22] | MAE -MOM_hl21 -1.0 [-1.6,-0.4] | RMSE spreads: -MOM_hl21 -73 [-114,-26]
+  h 8-14  n= 49 ev= 7 | MAE mkt 8.8 RW 11.4 ASYM 11.4 MOM_hl21 9.9 | Brier mkt 643 | -RW -219 [-732,+209] | -ASYM -280 [-943,+264] | -MOM_hl21 -98 [-367,+148] | MAE -MOM_hl21 -1.1 [-5.6,+2.5] | RMSE spreads: -MOM_hl21 -57 [-322,+180]
+  h 15-31 n=109 ev= 7 | MAE mkt 21.6 RW 25.1 ASYM 24.2 MOM_hl21 26.2 | Brier mkt 1480 | -RW -202 [-705,+167] | -ASYM -88 [-587,+349] | -MOM_hl21 -236 [-533,+57] | MAE -MOM_hl21 -4.5 [-9.6,+0.8] | RMSE spreads: -MOM_hl21 -239 [-538,+62]
 
 8. 13 JULY settlement values by series:
              min    max

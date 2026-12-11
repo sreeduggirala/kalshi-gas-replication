@@ -200,7 +200,7 @@ MM["mu_MOM_hl21"] = [path_mom(f, r.s, r.h) if (f := fit_mom(r.s, hl=21)) is not 
 MM["bucket"] = pd.cut(MM.h, [0, 7, 14, 31], labels=["1-7", "8-14", "15-31"])
 for m in ("RW", "ASYM", "MOM_hl21"):
     e = MM.y - MM["mu_" + m]; MM["e_" + m] = e
-    sd = np.sqrt((e ** 2).groupby(MM.bucket, observed=True).transform("mean"))
+    sd = e.groupby(MM.h).transform("std")  # one spread per day-horizon, as in every other post hoc comparison
     MM["br_" + m] = [brier(mu, s_, r) if np.isfinite(mu) else np.nan for r, mu, s_ in zip(MM.itertuples(), MM["mu_" + m], sd)]
 MM["e_mkt"] = MM.y - MM.med
 for bk, d in MM.groupby("bucket", observed=True):
@@ -218,15 +218,16 @@ for bk, d in MM.groupby("bucket", observed=True):
 # One common sample: every forecast, the market's included, on the rows where MOM_hl21 exists (Table "Monthly ladder at longer horizons")
 Mc = MM.dropna(subset=["med", "mu_MOM_hl21"]).copy()
 for m in ("RW", "ASYM", "MOM_hl21"):
-    sd = np.sqrt((Mc["e_" + m] ** 2).groupby(Mc.bucket, observed=True).transform("mean"))
-    Mc["br_" + m] = [brier(mu, s_, r) for r, mu, s_ in zip(Mc.itertuples(), Mc["mu_" + m], sd)]
+    for pre, sd in (("br_", Mc["e_" + m].groupby(Mc.h).transform("std")), ("brr_", np.sqrt((Mc["e_" + m] ** 2).groupby(Mc.h).transform("mean")))):
+        Mc[pre + m] = [brier(mu, s_, r) for r, mu, s_ in zip(Mc.itertuples(), Mc["mu_" + m], sd)]
 print("  COMMON SAMPLE (rows with a market median and a MOM_hl21 forecast)")
 for bk, d in Mc.groupby("bucket", observed=True):
     line = f"  h {bk:5s} n={len(d):3d} ev={d.event.nunique():2d} | MAE mkt {d.e_mkt.abs().mean()*100:.1f}" + "".join(f" {m} {d['e_'+m].abs().mean()*100:.1f}" for m in ("RW", "ASYM", "MOM_hl21"))
     line += f" | Brier mkt {d.brier_mkt.mean()*1e4:.0f}"
     for m in ("RW", "ASYM", "MOM_hl21"):
         line += f" | -{m} {fmtc(boot(d, lambda z: (z.brier_mkt - z['br_' + m]).mean(), 'event'),1e4,0)}"
-    print(line + f" | MAE -MOM_hl21 {fmtc(boot(d, lambda z: (z.e_mkt.abs() - z.e_MOM_hl21.abs()).mean(), 'event'),100,1)}")
+    print(line + f" | MAE -MOM_hl21 {fmtc(boot(d, lambda z: (z.e_mkt.abs() - z.e_MOM_hl21.abs()).mean(), 'event'),100,1)}"
+          + f" | RMSE spreads: -MOM_hl21 {fmtc(boot(d, lambda z: (z.brier_mkt - z.brr_MOM_hl21).mean(), 'event'),1e4,0)}")
 
 # ------------------------------------------------ 8. 13 July: each contract against its own settlement value
 jul = M[M["T"] == "2026-07-13"].groupby("_series").ev.agg(["min", "max"])
